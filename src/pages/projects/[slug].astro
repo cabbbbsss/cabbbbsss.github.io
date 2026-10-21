@@ -1,0 +1,86 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { asset } from '../../data/asset';
+import { profile } from '../../data/profile';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const img = asset(`/images/projects/${project.id}.jpg`);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: d.title,
+  description: d.summary,
+  author: { '@type': 'Person', name: profile.name, url: Astro.site?.href },
+  keywords: d.stack.join(', '),
+};
+---
+
+<Base title={`${d.title} · ${profile.name}`} description={d.summary} jsonLd={jsonLd}>
+  <article class="wrap page">
+    <nav aria-label="Breadcrumb" class="mono crumbs">
+      <a href="/#projects">← All projects</a>
+    </nav>
+
+    <header>
+      <p class="mono kind">{d.kind}</p>
+      <h1>{d.title}</h1>
+      <p class="summary">{d.summary}</p>
+    </header>
+
+    <div class="facts box">
+      <span class="chip">{project.id} · {d.chip}</span>
+      <dl>
+        <div><dt>My role</dt><dd>{d.role}</dd></div>
+        <div><dt>Context</dt><dd>{d.team}</dd></div>
+        <div><dt>Stack</dt><dd><ul class="tags">{d.stack.map((t) => <li>{t}</li>)}</ul></dd></div>
+        {d.result && <div><dt>Key result</dt><dd>{d.result}</dd></div>}
+        {d.links.length > 0 && (
+          <div>
+            <dt>Links</dt>
+            <dd class="links">{d.links.map((l) => <a href={l.url} rel="noopener">{l.label} ↗</a>)}</dd>
+          </div>
+        )}
+      </dl>
+    </div>
+
+    {img && <img class="hero-img" src={img} alt={d.imageAlt ?? ''} />}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <nav class="next" aria-label="Next project">
+      <span class="mono muted">Next project</span>
+      <a href={`/projects/${next.id}/`}>{next.data.title} →</a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .page { padding-top: 2rem; }
+  .crumbs { margin-bottom: 2rem; }
+  .crumbs a { text-decoration: none; }
+  .kind { color: var(--accent-text); margin: 0 0 0.5rem; }
+  .summary { font-size: 1.2rem; color: var(--muted); max-width: 44rem; }
+  .facts { margin: 3rem 0 2.5rem; padding: 1.5rem 1.25rem; max-width: 52rem; }
+  .facts dl { display: grid; gap: 1rem; margin: 0; }
+  @media (min-width: 48rem) { .facts dl > div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; } }
+  dt { font: 600 0.72rem/1.9 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  dd { margin: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-weight: 600; }
+  .hero-img { width: 100%; max-width: 52rem; border: 1px solid var(--rule); margin-bottom: 1rem; }
+  .next { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); display: grid; gap: 0.25rem; }
+  .next a { font-size: 1.3rem; font-weight: 700; }
+</style>

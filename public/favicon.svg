@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>path{stroke:#e8590c}text{fill:#16181d}@media(prefers-color-scheme:dark){text{fill:#e9e7e2}}</style>
+  <path d="M3 10V3h7M22 3h7v7M29 22v7h-7M10 29H3v-7" fill="none" stroke-width="3"/>
+  <text x="16" y="22.5" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="17" font-weight="700">S</text>
+</svg>

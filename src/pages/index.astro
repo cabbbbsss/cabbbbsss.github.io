@@ -1,0 +1,246 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { asset } from '../data/asset';
+import {
+  profile, about, skills, experience, education, certifications, coursework, awards,
+} from '../data/profile';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((p) => p.data.featured);
+const more = projects.filter((p) => !p.data.featured);
+const lead = featured[0];
+const leadImg = asset(`/images/projects/${lead.id}.jpg`);
+const photo = asset(profile.photo);
+const titleOf = Object.fromEntries(projects.map((p) => [p.id, p.data.short ?? p.data.title]));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  description: profile.description,
+  url: Astro.site?.href,
+  email: `mailto:${profile.email}`,
+  address: { '@type': 'PostalAddress', addressRegion: 'Bali', addressCountry: 'ID' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universitas Negeri Gorontalo' },
+  knowsAbout: ['Machine Learning', 'Computer Vision', 'Object Detection', 'YOLO', 'Core ML', 'Python', 'Swift'],
+  sameAs: [profile.github, profile.linkedin],
+};
+---
+
+<Base
+  title={`${profile.name} · ${profile.role}, ${profile.focus}`}
+  description={profile.description}
+  jsonLd={jsonLd}
+>
+  <!-- Hero: who, what, strongest project, contact. All above the fold on desktop. -->
+  <section class="hero wrap" aria-labelledby="hero-name">
+    <div class="intro">
+      <p class="mono eyebrow">{profile.role} · {profile.focus}</p>
+      <h1 id="hero-name">{profile.name}</h1>
+      <p class="statement">{profile.statement}</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#projects">View projects</a>
+        <a class="btn" href={profile.resume}>Resume (PDF)</a>
+      </div>
+      <p class="quick mono">
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a href={profile.github} rel="me noopener">GitHub</a>
+        <a href={profile.linkedin} rel="me noopener">LinkedIn</a>
+        <span class="muted">{profile.location}</span>
+      </p>
+    </div>
+
+    <a class="lead box" href={`/projects/${lead.id}/`} aria-label={`Featured project: ${lead.data.title}. Read the case study.`}>
+      <span class="chip">{lead.id} · {lead.data.chip}</span>
+      {leadImg && <img src={leadImg} alt={lead.data.imageAlt ?? ''} />}
+      <span class="mono muted">Featured project · {lead.data.kind}</span>
+      <strong class="lead-title">{lead.data.title}</strong>
+      <span>{lead.data.summary}</span>
+      {lead.data.result && <span class="mono lead-result">{lead.data.result}</span>}
+      <span class="lead-more">Read the case study →</span>
+    </a>
+  </section>
+
+  <section id="about" class="section wrap" aria-labelledby="about-h">
+    <div class="section-head"><span class="mono">01</span><h2 id="about-h">About</h2></div>
+    <div class="about">
+      <div class="prose">{about.map((p) => <p>{p}</p>)}</div>
+      {photo && (
+        <figure class="photo box">
+          <span class="chip">sabrina</span>
+          <img src={photo} alt={`Portrait of ${profile.name}`} width="480" height="480" loading="lazy" />
+        </figure>
+      )}
+    </div>
+  </section>
+
+  <section id="projects" class="section wrap" aria-labelledby="projects-h">
+    <div class="section-head"><span class="mono">02</span><h2 id="projects-h">Projects</h2></div>
+    <p class="muted intro-note">
+      Ordered by relevance to ML engineering. Each card separates my role from the team's work; the case
+      studies cover data, evaluation and limitations.
+    </p>
+    {featured.map((p) => <ProjectCard project={p} />)}
+
+    {more.length > 0 && (
+      <>
+        <h3 class="more-h">More projects</h3>
+        <ul class="more">
+          {more.map((p) => (
+            <li>
+              <span class="mono muted">{p.data.kind}</span>
+              <a class="more-title" href={`/projects/${p.id}/`}>{p.data.title}</a>
+              <span>{p.data.summary}</span>
+              <span class="muted">{p.data.role}</span>
+              {p.data.result && <span class="mono">{p.data.result}</span>}
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
+
+  <section id="skills" class="section wrap" aria-labelledby="skills-h">
+    <div class="section-head"><span class="mono">03</span><h2 id="skills-h">Skills</h2></div>
+    <div class="skills">
+      {skills.map((g) => (
+        <div>
+          <h3>{g.group}</h3>
+          <ul>
+            {g.items.map((s) => (
+              <li>
+                {s.name}
+                {s.evidence && (
+                  <span class="mono muted evidence">
+                    used in{' '}
+                    {s.evidence.map((id, i) => (
+                      <>{i > 0 && ', '}<a href={`/projects/${id}/`}>{titleOf[id]}</a></>
+                    ))}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="experience" class="section wrap" aria-labelledby="experience-h">
+    <div class="section-head"><span class="mono">04</span><h2 id="experience-h">Experience</h2></div>
+    <ol class="timeline">
+      {experience.map((e) => (
+        <li>
+          <span class="mono muted when">{e.period}</span>
+          <div>
+            <h3>{e.role}</h3>
+            <p class="org">{e.org}</p>
+            <ul>{e.points.map((pt) => <li>{pt}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="education" class="section wrap" aria-labelledby="education-h">
+    <div class="section-head"><span class="mono">05</span><h2 id="education-h">Education &amp; Certifications</h2></div>
+    <div class="edu">
+      <div>
+        {education.map((e) => (
+          <div class="edu-item">
+            <span class="mono muted">{e.period}</span>
+            <h3>{e.title}</h3>
+            <p class="org">{e.org}</p>
+            <p class="muted">{e.detail}</p>
+          </div>
+        ))}
+        <h3 class="sub">Awards</h3>
+        <ul class="plain">{awards.map((a) => <li>{a}</li>)}</ul>
+      </div>
+      <div>
+        <h3 class="sub">Certifications</h3>
+        <ul class="certs">
+          {certifications.map((c) => (
+            <li><span>{c.name}</span><span class="mono muted">{c.issuer} · {c.year}</span></li>
+          ))}
+        </ul>
+        <h3 class="sub">ML coursework <span class="muted">(Coursera, 2023)</span></h3>
+        <ul class="plain">{coursework.map((c) => <li>{c}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section wrap" aria-labelledby="contact-h">
+    <div class="section-head"><span class="mono">06</span><h2 id="contact-h">Contact</h2></div>
+    <p class="contact-lead">
+      Open to Machine Learning Engineer and computer vision roles, and to research collaboration.
+    </p>
+    <p><a class="email" href={`mailto:${profile.email}`}>{profile.email}</a></p>
+    <ul class="contact-links mono">
+      <li><a href={profile.linkedin} rel="me noopener">LinkedIn ↗</a></li>
+      <li><a href={profile.github} rel="me noopener">GitHub ↗</a></li>
+      <li><a href={profile.resume}>Resume (PDF)</a></li>
+      <li class="muted">{profile.location}</li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hero { display: grid; gap: 2.5rem; padding-top: 3.5rem; padding-bottom: 1rem; align-items: center; }
+  @media (min-width: 60rem) { .hero { grid-template-columns: 1.25fr 1fr; gap: 4rem; padding-top: 5rem; } }
+  .eyebrow { color: var(--accent-text); margin-bottom: 0.75rem; font-size: 0.85rem; }
+  .statement { font-size: 1.15rem; max-width: 36rem; color: var(--muted); }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 1.25rem; }
+  .quick { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0; }
+
+  .lead { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.75rem 1.5rem 1.5rem; text-decoration: none; margin-top: 1rem; }
+  .lead img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: var(--bg); border: 1px solid var(--rule); }
+  .lead-title { font-size: 1.6rem; line-height: 1.15; }
+  .lead-result { border-top: 1px dashed var(--rule); padding-top: 0.75rem; color: var(--ink); line-height: 1.5; }
+  .lead-more { font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .lead:hover .lead-more { text-decoration-thickness: 3px; }
+
+  .about { display: grid; gap: 2rem; align-items: start; }
+  @media (min-width: 48rem) { .about { grid-template-columns: 1fr 15rem; } }
+  .photo { margin: 1.25rem 0 0; padding: 0.6rem; max-width: 15rem; }
+  .photo img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+
+  .intro-note { max-width: 44rem; }
+  .more-h { margin-top: 3rem; }
+  .more { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+  .more li { display: grid; gap: 0.2rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+  .more-title { font-weight: 700; font-size: 1.1rem; }
+
+  .skills { display: grid; gap: 2rem; }
+  @media (min-width: 40rem) { .skills { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) { .skills { grid-template-columns: repeat(4, 1fr); } }
+  .skills ul { list-style: none; padding: 0; margin: 0; }
+  .skills li { padding: 0.5rem 0; border-bottom: 1px solid var(--rule); }
+  .evidence { display: block; font-size: 0.72rem; }
+
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline > li { display: grid; gap: 0.25rem 2rem; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); }
+  @media (min-width: 48rem) { .timeline > li { grid-template-columns: 11rem 1fr; } }
+  .timeline h3, .edu h3 { margin: 0; }
+  .org { margin: 0.1rem 0 0.4rem; color: var(--muted); }
+  .timeline ul { margin: 0; padding-left: 1.1rem; }
+  .timeline ul li { margin-bottom: 0.25rem; }
+
+  .edu { display: grid; gap: 2.5rem; }
+  @media (min-width: 48rem) { .edu { grid-template-columns: 1fr 1fr; } }
+  .edu-item { margin-bottom: 1.5rem; }
+  .edu-item p { margin: 0; }
+  .sub { margin: 1.5rem 0 0.75rem; font-size: 1rem; }
+  .sub .muted { font-weight: 400; }
+  .plain { padding-left: 1.1rem; margin: 0; }
+  .plain li { margin-bottom: 0.4rem; }
+  .certs { list-style: none; padding: 0; margin: 0; }
+  .certs li { display: grid; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
+
+  .contact-lead { font-size: 1.15rem; max-width: 40rem; }
+  .email { font-size: clamp(1.25rem, 4vw, 2rem); font-weight: 700; word-break: break-all; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+</style>
