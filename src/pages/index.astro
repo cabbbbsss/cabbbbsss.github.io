@@ -2,18 +2,20 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import Icon from '../components/Icon.astro';
 import { asset } from '../data/asset';
-import {
-  profile, about, skills, experience, education, certifications, coursework, awards,
-} from '../data/profile';
+import { profile, summary, keywords, topSkills, mainTools, experience } from '../data/profile';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const featured = projects.filter((p) => p.data.featured);
-const more = projects.filter((p) => !p.data.featured);
-const lead = featured[0];
-const leadImg = asset(`/images/projects/${lead.id}.jpg`);
 const photo = asset(profile.photo);
-const titleOf = Object.fromEntries(projects.map((p) => [p.id, p.data.short ?? p.data.title]));
+const initials = profile.name.split(' ').map((w) => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join('');
+
+const social = [
+  { label: 'GitHub', href: profile.github, icon: 'github', rel: 'me noopener' },
+  { label: 'LinkedIn', href: profile.linkedin, icon: 'linkedin', rel: 'me noopener' },
+  { label: 'Email', href: `mailto:${profile.email}`, icon: 'mail' },
+  { label: 'Resume (PDF)', href: profile.resume, icon: 'file' },
+] as const;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -24,8 +26,8 @@ const jsonLd = {
   url: Astro.site?.href,
   email: `mailto:${profile.email}`,
   address: { '@type': 'PostalAddress', addressRegion: 'Bali', addressCountry: 'ID' },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universitas Negeri Gorontalo' },
-  knowsAbout: ['Machine Learning', 'Computer Vision', 'Object Detection', 'YOLO', 'Core ML', 'Python', 'Swift'],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'State University of Gorontalo (Universitas Negeri Gorontalo)' },
+  knowsAbout: keywords,
   sameAs: [profile.github, profile.linkedin],
 };
 ---
@@ -35,212 +37,174 @@ const jsonLd = {
   description={profile.description}
   jsonLd={jsonLd}
 >
-  <!-- Hero: who, what, strongest project, contact. All above the fold on desktop. -->
-  <section class="hero wrap" aria-labelledby="hero-name">
-    <div class="intro">
-      <p class="mono eyebrow">{profile.role} · {profile.focus}</p>
-      <h1 id="hero-name">{profile.name}</h1>
-      <p class="statement">{profile.statement}</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="#projects">View projects</a>
-        <a class="btn" href={profile.resume}>Resume (PDF)</a>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <p class="profession">{profile.role}</p>
+        <h1 class="name">{profile.name}</h1>
+        {photo
+          ? <img class="avatar" src={photo} alt={`Portrait of ${profile.name}`} width="112" height="112" />
+          : <span class="avatar" aria-hidden="true">{initials}</span>}
+        <p class="location"><Icon name="pin" /> {profile.location}</p>
       </div>
-      <p class="quick mono">
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>
-        <a href={profile.github} rel="me noopener">GitHub</a>
-        <a href={profile.linkedin} rel="me noopener">LinkedIn</a>
-        <span class="muted">{profile.location}</span>
-      </p>
-    </div>
+      <div class="connect">
+        <h2 class="label">Connect</h2>
+        <ul class="social">
+          {social.map((s) => (
+            <li><a href={s.href} rel={'rel' in s ? s.rel : undefined} aria-label={s.label}><Icon name={s.icon} /></a></li>
+          ))}
+        </ul>
+      </div>
+    </aside>
 
-    <a class="lead box" href={`/projects/${lead.id}/`} aria-label={`Featured project: ${lead.data.title}. Read the case study.`}>
-      <span class="chip">{lead.id} · {lead.data.chip}</span>
-      {leadImg && <img src={leadImg} alt={lead.data.imageAlt ?? ''} />}
-      <span class="mono muted">Featured project · {lead.data.kind}</span>
-      <strong class="lead-title">{lead.data.title}</strong>
-      <span>{lead.data.summary}</span>
-      {lead.data.result && <span class="mono lead-result">{lead.data.result}</span>}
-      <span class="lead-more">Read the case study →</span>
-    </a>
-  </section>
+    <div class="content">
+      <div class="summary">
+        <div>
+          <h2 class="label">Currently</h2>
+          <p class="big">{experience[0].org}</p>
+        </div>
+        <div>
+          <h2 class="label">Focused on</h2>
+          <p class="big">{profile.focus}</p>
+        </div>
+      </div>
 
-  <section id="about" class="section wrap" aria-labelledby="about-h">
-    <div class="section-head"><span class="mono">01</span><h2 id="about-h">About</h2></div>
-    <div class="about">
-      <div class="prose">{about.map((p) => <p>{p}</p>)}</div>
-      {photo && (
-        <figure class="photo box">
-          <span class="chip">sabrina</span>
-          <img src={photo} alt={`Portrait of ${profile.name}`} width="480" height="480" loading="lazy" />
-        </figure>
-      )}
-    </div>
-  </section>
+      <div class="skills-tools section">
+        <section class="top-skills" aria-labelledby="skills-h">
+          <h2 id="skills-h" class="label">Top skills</h2>
+          <ul class="skills">
+            {topSkills.map((s) => <li class="badge"><span>{s}</span></li>)}
+          </ul>
+        </section>
+        <section class="tools" aria-labelledby="tools-h">
+          <h2 id="tools-h" class="label">Main tools</h2>
+          <ul>{mainTools.map((t) => <li>{t}</li>)}</ul>
+        </section>
+      </div>
 
-  <section id="projects" class="section wrap" aria-labelledby="projects-h">
-    <div class="section-head"><span class="mono">02</span><h2 id="projects-h">Projects</h2></div>
-    <p class="muted intro-note">
-      Ordered by relevance to ML engineering. Each card separates my role from the team's work; the case
-      studies cover data, evaluation and limitations.
-    </p>
-    {featured.map((p) => <ProjectCard project={p} />)}
+      <section id="about" class="section" aria-labelledby="about-h">
+        <h2 id="about-h" class="label">About</h2>
+        <p class="about">{summary}</p>
+        <ul class="tags" aria-label="Keywords">{keywords.map((k) => <li>{k}</li>)}</ul>
+      </section>
 
-    {more.length > 0 && (
-      <>
-        <h3 class="more-h">More projects</h3>
-        <ul class="more">
-          {more.map((p) => (
-            <li>
-              <span class="mono muted">{p.data.kind}</span>
-              <a class="more-title" href={`/projects/${p.id}/`}>{p.data.title}</a>
-              <span>{p.data.summary}</span>
-              <span class="muted">{p.data.role}</span>
-              {p.data.result && <span class="mono">{p.data.result}</span>}
+      <section id="projects" class="section" aria-labelledby="projects-h">
+        <h2 id="projects-h" class="label">Projects</h2>
+        <div class="stack">
+          {projects.map((p) => <ProjectCard project={p} />)}
+        </div>
+      </section>
+
+      <section id="experience" class="section" aria-labelledby="experience-h">
+        <h2 id="experience-h" class="label center">Work history</h2>
+        <ol class="history">
+          {experience.map((e) => (
+            <li class="entry">
+              <span class="dot-bg"><span class="dot"></span></span>
+              <h3>{e.org}</h3>
+              <p class="position">{e.role}</p>
+              <p class="period small">{e.period}</p>
             </li>
           ))}
-        </ul>
-      </>
-    )}
-  </section>
+        </ol>
+      </section>
 
-  <section id="skills" class="section wrap" aria-labelledby="skills-h">
-    <div class="section-head"><span class="mono">03</span><h2 id="skills-h">Skills</h2></div>
-    <div class="skills">
-      {skills.map((g) => (
-        <div>
-          <h3>{g.group}</h3>
-          <ul>
-            {g.items.map((s) => (
-              <li>
-                {s.name}
-                {s.evidence && (
-                  <span class="mono muted evidence">
-                    used in{' '}
-                    {s.evidence.map((id, i) => (
-                      <>{i > 0 && ', '}<a href={`/projects/${id}/`}>{titleOf[id]}</a></>
-                    ))}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
     </div>
-  </section>
-
-  <section id="experience" class="section wrap" aria-labelledby="experience-h">
-    <div class="section-head"><span class="mono">04</span><h2 id="experience-h">Experience</h2></div>
-    <ol class="timeline">
-      {experience.map((e) => (
-        <li>
-          <span class="mono muted when">{e.period}</span>
-          <div>
-            <h3>{e.role}</h3>
-            <p class="org">{e.org}</p>
-            <ul>{e.points.map((pt) => <li>{pt}</li>)}</ul>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section id="education" class="section wrap" aria-labelledby="education-h">
-    <div class="section-head"><span class="mono">05</span><h2 id="education-h">Education &amp; Certifications</h2></div>
-    <div class="edu">
-      <div>
-        {education.map((e) => (
-          <div class="edu-item">
-            <span class="mono muted">{e.period}</span>
-            <h3>{e.title}</h3>
-            <p class="org">{e.org}</p>
-            <p class="muted">{e.detail}</p>
-          </div>
-        ))}
-        <h3 class="sub">Awards</h3>
-        <ul class="plain">{awards.map((a) => <li>{a}</li>)}</ul>
-      </div>
-      <div>
-        <h3 class="sub">Certifications</h3>
-        <ul class="certs">
-          {certifications.map((c) => (
-            <li><span>{c.name}</span><span class="mono muted">{c.issuer} · {c.year}</span></li>
-          ))}
-        </ul>
-        <h3 class="sub">ML coursework <span class="muted">(Coursera, 2023)</span></h3>
-        <ul class="plain">{coursework.map((c) => <li>{c}</li>)}</ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="section wrap" aria-labelledby="contact-h">
-    <div class="section-head"><span class="mono">06</span><h2 id="contact-h">Contact</h2></div>
-    <p class="contact-lead">
-      Open to Machine Learning Engineer and computer vision roles, and to research collaboration.
-    </p>
-    <p><a class="email" href={`mailto:${profile.email}`}>{profile.email}</a></p>
-    <ul class="contact-links mono">
-      <li><a href={profile.linkedin} rel="me noopener">LinkedIn ↗</a></li>
-      <li><a href={profile.github} rel="me noopener">GitHub ↗</a></li>
-      <li><a href={profile.resume}>Resume (PDF)</a></li>
-      <li class="muted">{profile.location}</li>
-    </ul>
-  </section>
+  </div>
 </Base>
 
 <style>
-  .hero { display: grid; gap: 2.5rem; padding-top: 3.5rem; padding-bottom: 1rem; align-items: center; }
-  @media (min-width: 60rem) { .hero { grid-template-columns: 1.25fr 1fr; gap: 4rem; padding-top: 5rem; } }
-  .eyebrow { color: var(--accent-text); margin-bottom: 0.75rem; font-size: 0.85rem; }
-  .statement { font-size: 1.15rem; max-width: 36rem; color: var(--muted); }
-  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 1.25rem; }
-  .quick { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0; }
+  .layout { display: flex; flex-direction: column; gap: 2rem; }
+  @media (min-width: 64rem) {
+    .layout { flex-direction: row; gap: 0; }
+    .sidebar { width: 33.333%; flex: none; border-right: 1px solid var(--line); padding: 0 2rem 2rem 0; }
+    .content { padding-left: 2.5rem; min-width: 0; }
+  }
+  @media (min-width: 80rem) { .sidebar { padding-right: 3rem; } .content { padding-left: 3rem; } }
 
-  .lead { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.75rem 1.5rem 1.5rem; text-decoration: none; margin-top: 1rem; }
-  .lead img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: var(--bg); border: 1px solid var(--rule); }
-  .lead-title { font-size: 1.6rem; line-height: 1.15; }
-  .lead-result { border-top: 1px dashed var(--rule); padding-top: 0.75rem; color: var(--ink); line-height: 1.5; }
-  .lead-more { font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-  .lead:hover .lead-more { text-decoration-thickness: 3px; }
+  /* Sidebar */
+  .sidebar { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
+  .profession { font-weight: 300; font-size: 1.5rem; line-height: 1.1; color: var(--primary); margin-bottom: 1rem; }
+  .name { font-weight: 700; font-size: clamp(2.25rem, 6vw, 3rem); line-height: 1; color: var(--strong); overflow-wrap: anywhere; margin-bottom: 1.5rem; }
+  .avatar {
+    display: inline-flex; justify-content: center; align-items: center;
+    width: 7rem; height: 7rem; border-radius: 50%; object-fit: cover;
+    box-shadow: 0 0 0 4px var(--ring); background: rgb(17 24 39 / 0.1);
+    font-size: 2rem; font-weight: 700; color: var(--primary); margin: 4px 0 1.25rem;
+  }
+  .location { display: flex; align-items: center; gap: 0.6rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .location :global(svg) { width: 1.6rem; height: 1.6rem; color: var(--primary); }
+  .social { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0 0 0 0.75rem; }
+  .social a {
+    display: inline-flex; justify-content: center; align-items: center;
+    width: 3rem; height: 3rem; border-radius: 50%; margin-left: -0.75rem;
+    background: var(--fill); color: #e9d5ff; transition: box-shadow 150ms;
+  }
+  .social li:nth-child(even) a { background: var(--fill-alt); }
+  .social a:hover { opacity: 1; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.25); }
 
-  .about { display: grid; gap: 2rem; align-items: start; }
-  @media (min-width: 48rem) { .about { grid-template-columns: 1fr 15rem; } }
-  .photo { margin: 1.25rem 0 0; padding: 0.6rem; max-width: 15rem; }
-  .photo img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+  /* Summary */
+  .summary { display: flex; padding-bottom: 2.5rem; }
+  .summary > div { width: 50%; }
+  .summary > div:first-child { padding-right: 1rem; border-right: 1px solid var(--line); }
+  .summary > div:last-child { padding-left: 1rem; }
+  @media (min-width: 64rem) {
+    .summary > div:first-child { padding-right: 3rem; }
+    .summary > div:last-child { padding-left: 3rem; }
+  }
+  .big { font-weight: 300; font-size: clamp(1.1rem, 2.5vw, 1.5rem); line-height: 1.25; color: var(--strong); margin-bottom: 0.5rem; }
 
-  .intro-note { max-width: 44rem; }
-  .more-h { margin-top: 3rem; }
-  .more { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
-  .more li { display: grid; gap: 0.2rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
-  .more-title { font-weight: 700; font-size: 1.1rem; }
+  .about { font-size: 0.9rem; }
 
-  .skills { display: grid; gap: 2rem; }
-  @media (min-width: 40rem) { .skills { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 64rem) { .skills { grid-template-columns: repeat(4, 1fr); } }
-  .skills ul { list-style: none; padding: 0; margin: 0; }
-  .skills li { padding: 0.5rem 0; border-bottom: 1px solid var(--rule); }
-  .evidence { display: block; font-size: 0.72rem; }
+  /* astro-me: three round skill badges (3/4 width) + a "Main tools" list (1/4) */
+  .skills-tools { display: flex; flex-wrap: wrap; gap: 2rem; }
+  .top-skills { flex: 3 1 18rem; }
+  .tools { flex: 1 1 8rem; }
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 48rem) { .skills { gap: 1rem; } }
+  .badge {
+    position: relative; display: grid; place-items: center; aspect-ratio: 1;
+    border-radius: 50%; background: var(--grad); box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.08);
+  }
+  .badge::before { content: ''; position: absolute; inset: 10%; border-radius: 50%; border: 3px dotted var(--ring); opacity: 0.75; }
+  .badge span {
+    position: relative; padding: 0.1rem 0.5rem; border-radius: 0.375rem; text-align: center;
+    background: var(--grad); box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.15);
+    font-size: clamp(0.7rem, 1.6vw, 0.85rem); font-weight: 600; color: var(--strong);
+  }
+  .tools ul { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+  @media (min-width: 48rem) { .tools ul { flex-direction: column; } }
+  .tools li { font-weight: 300; font-size: clamp(1.15rem, 2.5vw, 1.5rem); line-height: 1.3; }
 
-  .timeline { list-style: none; padding: 0; margin: 0; }
-  .timeline > li { display: grid; gap: 0.25rem 2rem; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); }
-  @media (min-width: 48rem) { .timeline > li { grid-template-columns: 11rem 1fr; } }
-  .timeline h3, .edu h3 { margin: 0; }
-  .org { margin: 0.1rem 0 0.4rem; color: var(--muted); }
-  .timeline ul { margin: 0; padding-left: 1.1rem; }
-  .timeline ul li { margin-bottom: 0.25rem; }
+  /* Projects */
+  .stack { display: grid; gap: 2.5rem; margin-top: 1.5rem; }
 
-  .edu { display: grid; gap: 2.5rem; }
-  @media (min-width: 48rem) { .edu { grid-template-columns: 1fr 1fr; } }
-  .edu-item { margin-bottom: 1.5rem; }
-  .edu-item p { margin: 0; }
-  .sub { margin: 1.5rem 0 0.75rem; font-size: 1rem; }
-  .sub .muted { font-weight: 400; }
-  .plain { padding-left: 1.1rem; margin: 0; }
-  .plain li { margin-bottom: 0.4rem; }
-  .certs { list-style: none; padding: 0; margin: 0; }
-  .certs li { display: grid; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
+  /* Work history: centre line, entries alternate sides (one side on mobile) */
+  .center { text-align: center; }
+  .history { position: relative; display: flex; flex-direction: column; list-style: none; margin: 0; padding: 1.5rem 0; }
+  .history::before { content: ''; position: absolute; top: 0; bottom: 0; left: 1.25rem; width: 2px; background: var(--fill); }
+  .entry { position: relative; padding: 1rem 0 1rem 3.25rem; }
+  .entry h3 { margin: 0; }
+  .position { margin: 0 0 0.15rem; }
+  .period { margin: 0 0 0.4rem; opacity: 0.6; font-weight: 500; }
+  .dot-bg {
+    position: absolute; top: 0.75rem; left: 1.3rem; transform: translateX(-50%);
+    display: inline-flex; justify-content: center; align-items: center;
+    width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    background: linear-gradient(to bottom right, light-dark(#f3f4f6, #6b21a8), light-dark(#e9d5ff, #1f2937));
+  }
+  .dot { width: 1rem; height: 1rem; border-radius: 50%; background: light-dark(#e9d5ff, #6b21a8); }
+  .entry:first-child .dot-bg { background: light-dark(#9333ea, #6b21a8); }
+  .entry:first-child .dot { background: #22c55e; }
+  @media (min-width: 48rem) {
+    .history::before { left: 50%; transform: translateX(-1px); }
+    .entry { width: 50%; }
+    .entry:nth-child(odd) { align-self: flex-end; padding: 1rem 0 1rem 3rem; }
+    .entry:nth-child(even) { align-self: flex-start; padding: 1rem 3rem 1rem 0; text-align: right; }
+    .dot-bg { width: 3.5rem; height: 3.5rem; top: 0.5rem; }
+    .dot { width: 1.25rem; height: 1.25rem; }
+    .entry:nth-child(odd) .dot-bg { left: 0; }
+    .entry:nth-child(even) .dot-bg { left: auto; right: 0; transform: translateX(50%); }
+  }
 
-  .contact-lead { font-size: 1.15rem; max-width: 40rem; }
-  .email { font-size: clamp(1.25rem, 4vw, 2rem); font-weight: 700; word-break: break-all; }
-  .contact-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0; margin: 1rem 0 0; }
 </style>

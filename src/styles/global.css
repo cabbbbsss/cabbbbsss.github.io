@@ -1,130 +1,108 @@
+/* Look follows astro-me (github.com/one-aalam/astro-me, MIT): Fira Code, purple theme,
+   gradient backdrop, sidebar + content. Colours are Tailwind's purple/gray scale.
+   Each token is light-dark(light, dark); the theme toggle sets .light/.dark on <html>. */
+@import '@fontsource/fira-code/latin-300.css';
+@import '@fontsource/fira-code/latin-400.css';
+@import '@fontsource/fira-code/latin-600.css';
+@import '@fontsource/fira-code/latin-700.css';
+
 :root {
-  --bg: #f6f5f1;
-  --surface: #ffffff;
-  --ink: #16181d;
-  --muted: #555b67;
-  --rule: #dad7ce;
-  --accent: #e8590c; /* detection-box orange: boxes, chips, focus (non-text, 3.3:1) */
-  --accent-text: #b84205; /* same hue darkened for small text (5:1) */
-  --on-accent: #16181d;
-  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
-  --max: 70rem;
   color-scheme: light dark;
+  --text: light-dark(#111827, #e5e7eb);
+  --strong: light-dark(#6b21a8, #f3f4f6); /* names, titles */
+  --muted: light-dark(#4b5563, #d1d5db);
+  --primary: light-dark(#7e22ce, #e9d5ff); /* labels, links, accents */
+  --fill: #9333ea; /* buttons, social circles */
+  --fill-alt: #6b21a8;
+  --on-fill: #fff;
+  --line: light-dark(rgb(107 33 168 / 0.2), rgb(233 213 255 / 0.2));
+  --card: light-dark(rgb(243 244 246 / 0.3), rgb(31 41 55 / 0.3));
+  --card-top: light-dark(#d8b4fe, #6b21a8);
+  --ring: light-dark(#e9d5ff, #9333ea);
+  --grad: linear-gradient(to right, light-dark(#f3f4f6, #6b21a8), light-dark(#e9d5ff, #1f2937));
+  --font: 'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --max: 72rem;
 }
+:root.light { color-scheme: light; }
+:root.dark { color-scheme: dark; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e1013;
-    --surface: #15181d;
-    --ink: #e9e7e2;
-    --muted: #a0a6b1;
-    --rule: #2a2f37;
-    --accent: #ff8a3d;
-    --accent-text: #ff8a3d;
-    --on-accent: #0e1013;
-  }
-}
+*, *::before, *::after { box-sizing: border-box; }
 
-*,
-*::before,
-*::after { box-sizing: border-box; }
-
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 1rem/1.6 var(--sans);
-  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+  background: var(--grad);
+  color: var(--text);
+  font: 400 0.9375rem/1.65 var(--font);
+  -webkit-font-smoothing: antialiased;
 }
 
 img, svg { max-width: 100%; height: auto; display: block; }
 
-a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-a:hover { text-decoration-thickness: 3px; }
+a { color: inherit; text-decoration-color: var(--primary); text-underline-offset: 3px; }
+a:hover { opacity: 0.75; }
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--fill); outline-offset: 3px; border-radius: 2px; }
 
-h1, h2, h3 { line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 0.5em; }
-h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 700; }
-h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); }
-h3 { font-size: 1.1rem; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; }
+h3 { font-size: 1.05rem; color: var(--strong); }
 p { margin: 0 0 1em; }
 
-code { font: 0.88em var(--mono); background: var(--surface); border: 1px solid var(--rule); padding: 0.05em 0.35em; border-radius: 3px; }
+code { font: 0.9em var(--font); background: var(--card); border: 1px solid var(--line); padding: 0.05em 0.35em; border-radius: 4px; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1rem; }
 @media (min-width: 48rem) { .wrap { padding: 0 2rem; } }
 
-.mono { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.01em; }
+.small { font-size: 0.8rem; }
 .muted { color: var(--muted); }
+
+/* astro-me's SectionHeading: small uppercase label in the theme colour */
+.label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--primary); margin: 0 0 0.75rem; }
+
+.section { padding-bottom: 3rem; }
 
 .skip {
   position: absolute; left: 1rem; top: -3rem; z-index: 10;
-  background: var(--accent); color: var(--on-accent); padding: 0.5rem 0.75rem; font-weight: 600;
+  background: var(--fill); color: var(--on-fill); padding: 0.5rem 0.75rem; font-weight: 600; border-radius: 0.375rem;
 }
 .skip:focus { top: 0.5rem; }
 
-/* Section header: mono index + title, like a figure label in a lab notebook */
-.section { padding-block: 4rem 1rem; }
-.section-head { display: flex; align-items: baseline; gap: 0.75rem; border-top: 1px solid var(--rule); padding-top: 1rem; margin-bottom: 2rem; }
-.section-head h2 { margin: 0; }
-.section-head .mono { color: var(--accent-text); }
-
-/* Detection box: four corner brackets drawn with backgrounds, plus an optional label chip */
-.box {
-  --c: var(--accent);
-  --l: 14px;
-  --w: 2px;
-  position: relative;
-  background:
-    linear-gradient(var(--c) 0 0) top left / var(--l) var(--w),
-    linear-gradient(var(--c) 0 0) top left / var(--w) var(--l),
-    linear-gradient(var(--c) 0 0) top right / var(--l) var(--w),
-    linear-gradient(var(--c) 0 0) top right / var(--w) var(--l),
-    linear-gradient(var(--c) 0 0) bottom left / var(--l) var(--w),
-    linear-gradient(var(--c) 0 0) bottom left / var(--w) var(--l),
-    linear-gradient(var(--c) 0 0) bottom right / var(--l) var(--w),
-    linear-gradient(var(--c) 0 0) bottom right / var(--w) var(--l),
-    var(--surface);
-  background-repeat: no-repeat;
+/* Project card: thick top border, faint fill, deep shadow */
+.card {
+  border-top: 4px solid var(--card-top);
+  background: var(--card);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  padding: 1rem;
+  font-size: 0.875rem;
 }
-.chip {
-  display: inline-block;
-  font: 600 0.72rem/1 var(--mono);
-  background: var(--accent);
-  color: var(--on-accent);
-  padding: 0.35em 0.5em;
-  white-space: nowrap;
-}
-.box > .chip { position: absolute; top: 0; left: 0; transform: translateY(-100%); }
+@media (min-width: 64rem) { .card { padding: 2rem; } }
 
-.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
-.tags li { font: 0.75rem/1.2 var(--mono); border: 1px solid var(--rule); padding: 0.3em 0.5em; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.25rem; list-style: none; padding: 0; margin: 0; }
+.tags li { font-size: 0.75rem; font-weight: 500; border: 1px solid var(--fill); border-radius: 0.5rem; padding: 0.2rem 0.75rem; }
+
+.status { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-weight: 500; border: 1px solid var(--muted); border-radius: 0.5rem; padding: 0.2rem 0.75rem; }
+.status::before, .dot-green::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #22c55e; flex: none; }
+.dot-green { display: inline-flex; align-items: center; gap: 0.4rem; }
 
 .btn {
   display: inline-flex; align-items: center; gap: 0.4rem;
-  font-weight: 600; text-decoration: none; padding: 0.65rem 1rem;
-  border: 1.5px solid var(--ink);
+  background: var(--fill); color: var(--on-fill); font-weight: 500; text-decoration: none;
+  padding: 0.25rem 0.6rem; border-radius: 0.375rem;
 }
-.btn:hover { border-color: var(--accent); }
-.btn-primary { background: var(--ink); color: var(--bg); }
-.btn-primary:hover { background: var(--accent); color: var(--on-accent); }
 
-/* Tables in case studies */
-.prose { max-width: 44rem; }
-.prose h2 { margin-top: 2.5rem; font-size: 1.35rem; }
+.prose { max-width: 46rem; }
+.prose h2 { margin-top: 2.5rem; font-size: 1.25rem; color: var(--strong); }
 .prose h3 { margin-top: 1.75rem; }
 .prose ul, .prose ol { padding-left: 1.25rem; }
 .prose li { margin-bottom: 0.35em; }
-.prose img { margin: 1.5rem 0; border: 1px solid var(--rule); background: var(--surface); }
+.prose img { margin: 1.5rem 0; border-radius: 0.375rem; background: var(--card); }
 .prose table { display: block; overflow-x: auto; margin: 1.25rem 0; }
-table { border-collapse: collapse; font-size: 0.9rem; }
-th, td { text-align: left; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-th { font: 600 0.75rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+table { border-collapse: collapse; font-size: 0.85rem; }
+th, td { text-align: left; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.75rem; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; }
 td { font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -134,4 +112,12 @@ td { font-variant-numeric: tabular-nums; }
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Theme toggle shows the mode you'd switch to: moon in light, sun in dark. */
+.theme-toggle .sun, :root.dark .theme-toggle .moon { display: none; }
+:root.dark .theme-toggle .sun { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .theme-toggle .sun { display: block; }
+  :root:not(.light) .theme-toggle .moon { display: none; }
 }

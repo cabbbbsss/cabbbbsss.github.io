@@ -23,14 +23,14 @@ Pest and disease attacks on rice are easier to manage when they're caught early.
 
 ## Data
 
-The training data combines field documentation from **BPTP Gorontalo** (Balai Perlindungan Tanaman Pertanian, the province's crop protection office) with **public Roboflow data**.
+The training data combines field documentation from the **Food Crops and Horticulture Protection Center (BPTPH)**, under the Gorontalo Provincial Agriculture Office, with **public Roboflow data**.
 
 The model detects four classes:
 
-- Leaffolder (*hama putih palsu*)
-- Bacterial leaf blight (*hawar daun bakteri*)
+- Leaffolder
+- Bacterial leaf blight
 - Blast
-- Stem borer (*penggerek batang*)
+- Stem borer
 
 ## Model and results
 

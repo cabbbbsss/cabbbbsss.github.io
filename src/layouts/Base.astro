@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Icon from '../components/Icon.astro';
 import { profile } from '../data/profile';
 
 interface Props {
@@ -10,12 +11,7 @@ interface Props {
 const { title, description, jsonLd } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
-const nav = [
-  ['Projects', '/#projects'],
-  ['Skills', '/#skills'],
-  ['Experience', '/#experience'],
-  ['Contact', '/#contact'],
-];
+const initials = profile.name.split(' ').map((w) => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join('');
 ---
 
 <!doctype html>
@@ -29,8 +25,13 @@ const nav = [
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1f2937" media="(prefers-color-scheme: dark)" />
+    <!-- Apply the saved theme before first paint so dark mode doesn't flash light. -->
+    <script is:inline>
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.classList.add(t);
+    </script>
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={profile.name} />
@@ -46,48 +47,55 @@ const nav = [
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="wrap bar">
-        <a class="brand mono" href="/">sabrina<span aria-hidden="true">.</span>saleh</a>
-        <nav aria-label="Main">
-          <ul>
-            {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
-            <li><a class="resume" href={profile.resume}>Resume <span class="mono" aria-hidden="true">PDF</span></a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="logo" href="/" aria-label={`${profile.name}, home`}>{initials}</a>
+        <ul class="actions">
+          <li><a class="icon" href={profile.github} rel="me noopener" aria-label="GitHub"><Icon name="github" /></a></li>
+          <li><a class="icon" href={profile.resume} aria-label="Resume (PDF)"><Icon name="file" /></a></li>
+          <li><a class="btn" href={`mailto:${profile.email}`}><Icon name="mail" /> Contact Me</a></li>
+          <li>
+            <button class="icon theme-toggle" type="button" aria-label="Toggle dark mode">
+              <Icon name="moon" class="moon" /><Icon name="sun" class="sun" />
+            </button>
+          </li>
+        </ul>
+      </header>
 
-    <main id="main">
-      <slot />
-    </main>
+      <main id="main">
+        <slot />
+      </main>
 
-    <footer class="site-footer">
-      <div class="wrap mono muted">
-        <span>© {new Date().getFullYear()} {profile.name}</span>
-        <span>Built with Astro · hosted on GitHub Pages</span>
-      </div>
-    </footer>
+      <footer class="site-footer small">
+        <span><b>© {new Date().getFullYear()} {profile.name}.</b> All rights reserved.</span>
+        <span class="muted">Built with Astro · design after astro-me</span>
+      </footer>
+    </div>
+
+    <script is:inline>
+      document.querySelector('.theme-toggle').addEventListener('click', () => {
+        const root = document.documentElement;
+        const dark = root.classList.contains('dark') ||
+          (!root.classList.contains('light') && matchMedia('(prefers-color-scheme: dark)').matches);
+        const next = dark ? 'light' : 'dark';
+        root.classList.remove('light', 'dark');
+        root.classList.add(next);
+        localStorage.setItem('theme', next);
+      });
+    </script>
   </body>
 </html>
 
 <style>
-  .site-header {
-    position: sticky; top: 0; z-index: 5;
-    background: var(--bg);
-    border-bottom: 1px solid var(--rule);
+  .site-header { display: flex; align-items: center; gap: 1rem; padding: 1.5rem 0 0.75rem; border-bottom: 1px solid var(--line); margin-bottom: 2.5rem; }
+  .logo {
+    display: inline-flex; justify-content: center; align-items: center; flex: none;
+    width: 3.5rem; height: 3.5rem; border-radius: 50%; border: 2px solid var(--ring);
+    color: var(--primary); font-weight: 700; font-size: 1.15rem; text-decoration: none;
   }
-  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; min-height: 3.5rem; padding-block: 0.5rem; }
-  .brand { font-size: 0.9rem; font-weight: 600; text-decoration: none; }
-  .brand span { color: var(--accent); }
-  nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; list-style: none; margin: 0; padding: 0; font-size: 0.9rem; }
-  nav a { text-decoration: none; }
-  nav a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
-  .resume .mono { font-size: 0.65rem; border: 1px solid var(--rule); padding: 0.1em 0.3em; margin-left: 0.15rem; }
-  @media (max-width: 30rem) {
-    .site-header { position: static; }
-    .bar { flex-direction: column; align-items: flex-start; }
-  }
-  .site-footer { margin-top: 5rem; border-top: 1px solid var(--rule); padding: 1.5rem 0 2rem; }
-  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+  .actions { display: flex; align-items: center; gap: 0.75rem; list-style: none; margin: 0; padding: 0; color: var(--muted); }
+  .icon { display: inline-flex; padding: 0.25rem; color: inherit; background: none; border: 0; cursor: pointer; }
+  .icon:hover { color: var(--primary); opacity: 1; }
+
+  .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; border-top: 1px solid var(--line); padding: 1.5rem 0; margin-top: 2rem; }
 </style>
