@@ -4,12 +4,12 @@ order: 5
 kind: Accessibility · iOS
 summary: Helps visually impaired people find their belongings. Photograph an item and say where it is; later, ask by voice and point the camera until the app confirms it.
 problem: People with visual impairments rely heavily on memory to know where things are, and memory fades, especially with age.
-role: QA, ML research and UX design. I also connected the team with the community we designed for.
+role: QA. Along the way I learned machine learning, especially Apple's Vision framework, and connected the team with the community we designed for.
 team: Team project · on TestFlight
 approach: Hybrid matching. Online, Gemini 2.5 Flash compares the saved and live photos. Offline, it falls back to Apple Vision (classification, OCR, feature-print distance) plus Apple's on-device language model.
 stack: [Swift, SwiftUI, Apple Vision, Apple Foundation Models, Speech, App Intents, VoiceOver]
 chip: TestFlight beta
-result: Core flow designed from interviews with 3 legally blind members of PERTUNI Denpasar.
+result: Core flow designed from interviews with 3 legally blind members of PERTUNI (Indonesian Blind Union), Denpasar.
 links:
   - { label: TestFlight, url: "https://testflight.apple.com/join/zCyh19AG" }
 imageAlt: Findy on iPhone confirming that a saved item has been found in the camera view and reading back its saved location.
@@ -23,10 +23,10 @@ We built it for people who are visually impaired. Because they can't rely on sig
 
 ## What I did
 
-- **Shaped the solution from user research.** I synthesised interviews with 3 legally blind members of PERTUNI (Persatuan Tunanetra Indonesia), Denpasar branch, into the idea and the core flow: photo, say the location, find it later.
+- **Shaped the solution from user research.** I synthesised interviews with 3 legally blind members of PERTUNI (Indonesian Blind Union), Denpasar branch, into the idea and the core flow: photo, say the location, find it later.
 - **Connected the team with the community.** I was the bridge to PERTUNI, which gave us access to the people we were designing for.
 - **QA.** I tested the whole app, documented bugs and revisions, and kept communication between the designer and each programmer clear and moving.
-- **ML research.** I helped research the machine learning approach and contributed to deciding which models to use.
+- **Learning ML.** The project was where I learned machine learning hands-on, especially Apple's Vision framework (image classification, OCR and feature prints), and I helped decide which models to use.
 - **UX design.** I helped design VoiceOver-first flows, spoken feedback and simple screens so the app can actually be used without sight.
 
 ## How matching works
