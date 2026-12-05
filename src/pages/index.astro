@@ -138,7 +138,7 @@ const jsonLd = {
   .social a {
     display: inline-flex; justify-content: center; align-items: center;
     width: 3rem; height: 3rem; border-radius: 50%; margin-left: -0.75rem;
-    background: var(--fill); color: #e9d5ff; transition: box-shadow 150ms;
+    background: var(--fill); color: var(--on-fill); transition: box-shadow 150ms;
   }
   .social li:nth-child(even) a { background: var(--fill-alt); }
   .social a:hover { opacity: 1; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.25); }
@@ -191,10 +191,10 @@ const jsonLd = {
     position: absolute; top: 0.75rem; left: 1.3rem; transform: translateX(-50%);
     display: inline-flex; justify-content: center; align-items: center;
     width: 2.5rem; height: 2.5rem; border-radius: 50%;
-    background: linear-gradient(to bottom right, light-dark(#f3f4f6, #6b21a8), light-dark(#e9d5ff, #1f2937));
+    background: linear-gradient(to bottom right, light-dark(#f3f4f6, var(--salmon-800)), light-dark(var(--salmon-100), #1f2937));
   }
-  .dot { width: 1rem; height: 1rem; border-radius: 50%; background: light-dark(#e9d5ff, #6b21a8); }
-  .entry:first-child .dot-bg { background: light-dark(#9333ea, #6b21a8); }
+  .dot { width: 1rem; height: 1rem; border-radius: 50%; background: light-dark(var(--salmon-200), var(--salmon-700)); }
+  .entry:first-child .dot-bg { background: light-dark(var(--salmon), var(--salmon-700)); }
   .entry:first-child .dot { background: #22c55e; }
   @media (min-width: 48rem) {
     .history::before { left: 50%; transform: translateX(-1px); }

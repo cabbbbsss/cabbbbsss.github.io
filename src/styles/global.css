@@ -1,5 +1,6 @@
-/* Look follows astro-me (github.com/one-aalam/astro-me, MIT): Fira Code, purple theme,
-   gradient backdrop, sidebar + content. Colours are Tailwind's purple/gray scale.
+/* Look follows astro-me (github.com/one-aalam/astro-me, MIT): Fira Code, gradient backdrop,
+   sidebar + content. Theme colour: Salem Muda (salmon) #F4A19F, with darker shades for text
+   so it stays readable on light backgrounds. Neutrals are Tailwind's gray scale.
    Each token is light-dark(light, dark); the theme toggle sets .light/.dark on <html>. */
 @import '@fontsource/fira-code/latin-300.css';
 @import '@fontsource/fira-code/latin-400.css';
@@ -8,18 +9,26 @@
 
 :root {
   color-scheme: light dark;
+  --salmon-100: #fbd9d8;
+  --salmon-200: #f8c4c3;
+  --salmon: #f4a19f; /* Salem Muda */
+  --salmon-400: #ee7e7b;
+  --salmon-500: #e35a57;
+  --salmon-700: #a6302e;
+  --salmon-800: #7f2725;
+  --salmon-900: #5c1e1d;
   --text: light-dark(#111827, #e5e7eb);
-  --strong: light-dark(#6b21a8, #f3f4f6); /* names, titles */
+  --strong: light-dark(var(--salmon-800), #f3f4f6); /* names, titles */
   --muted: light-dark(#4b5563, #d1d5db);
-  --primary: light-dark(#7e22ce, #e9d5ff); /* labels, links, accents */
-  --fill: #9333ea; /* buttons, social circles */
-  --fill-alt: #6b21a8;
-  --on-fill: #fff;
-  --line: light-dark(rgb(107 33 168 / 0.2), rgb(233 213 255 / 0.2));
+  --primary: light-dark(var(--salmon-700), var(--salmon)); /* labels, links, accents */
+  --fill: var(--salmon); /* buttons, social circles */
+  --fill-alt: var(--salmon-400);
+  --on-fill: var(--salmon-900);
+  --line: light-dark(rgb(166 48 46 / 0.2), rgb(244 161 159 / 0.25));
   --card: light-dark(rgb(243 244 246 / 0.3), rgb(31 41 55 / 0.3));
-  --card-top: light-dark(#d8b4fe, #6b21a8);
-  --ring: light-dark(#e9d5ff, #9333ea);
-  --grad: linear-gradient(to right, light-dark(#f3f4f6, #6b21a8), light-dark(#e9d5ff, #1f2937));
+  --card-top: light-dark(var(--salmon), var(--salmon-700));
+  --ring: light-dark(var(--salmon-200), var(--salmon-500));
+  --grad: linear-gradient(to right, light-dark(#f3f4f6, var(--salmon-800)), light-dark(var(--salmon-100), #1f2937));
   --font: 'Fira Code', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --max: 72rem;
 }
@@ -45,7 +54,7 @@ img, svg { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration-color: var(--primary); text-underline-offset: 3px; }
 a:hover { opacity: 0.75; }
 
-:focus-visible { outline: 2px solid var(--fill); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 2px; }
 
 h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; }
 h3 { font-size: 1.05rem; color: var(--strong); }
