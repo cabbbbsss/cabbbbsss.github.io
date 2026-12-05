@@ -15,7 +15,7 @@ result: "Strict variant: new classes reach mAP50 0.859 on 5 test images, while b
 links:
   - { label: GitHub, url: "https://github.com/cabbbbsss/FSCIL-Method" }
   - { label: Full results, url: "https://github.com/cabbbbsss/FSCIL-Method/blob/main/docs/results.md" }
-imageAlt: The FS-CIL iOS demo app showing detected cards with bounding boxes and class labels.
+imageAlt: "The Riftbound Card Detector demo app running the FS-CIL model on a tabletop photo: yellow boxes for the 33 base classes, green boxes for the 5 new ones, each with a raw score."
 ---
 
 ## Problem

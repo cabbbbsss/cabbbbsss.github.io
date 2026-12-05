@@ -14,6 +14,12 @@ result: "Test set (38 unseen images): precision 0.952 · recall 0.936 · mAP50 0
 links:
   - { label: Team repository, url: "https://github.com/juanSunitsuga/CH5-WarBuddies" }
 imageAlt: VisBound detecting Riftbound cards on a tabletop, with a bounding box and card name drawn over each card.
+video: /images/projects/visbound/demo.mp4
+gallery:
+  - { src: /images/projects/visbound/played-card.jpg, alt: "VisBound recognises that Traveling Merchant was just played and lists the rune cost still to pay." }
+  - { src: /images/projects/visbound/illegal-move.jpg, alt: "VisBound flags an illegal move: Firestorm needs 1 matching power and the rune pool is empty." }
+  - { src: /images/projects/visbound/disintegrate.jpg, alt: "VisBound tracking 18 cards across the board after Disintegrate is played." }
+  - { src: /images/projects/visbound/full-board.jpg, alt: "Late in the game, VisBound tracks 20 cards across battlefield, base, runes and hand." }
 ---
 
 ## Problem

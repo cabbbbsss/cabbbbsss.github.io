@@ -12,7 +12,18 @@ chip: TestFlight beta
 result: Core flow designed from interviews with 3 legally blind members of PERTUNI (Indonesian Blind Union), Denpasar.
 links:
   - { label: TestFlight, url: "https://testflight.apple.com/join/zCyh19AG" }
-imageAlt: Findy on iPhone confirming that a saved item has been found in the camera view and reading back its saved location.
+imageAlt: "Findy poster: app icon, the tagline \"Remembers where you put your things, and helps you find them again, by voice\", and three iPhone screens."
+gallery:
+  - { src: /images/projects/findy/01-home.jpg, alt: "Home screen with two large buttons, Find Items and Add Items, and a link to the item list." }
+  - { src: /images/projects/findy/02-add-listening.jpg, alt: "Add Item asks by voice: What item are you adding? while listening." }
+  - { src: /images/projects/findy/03-add-camera.jpg, alt: "Add Item camera view pointed at a notebook on a table, with Take Photo and Rename buttons." }
+  - { src: /images/projects/findy/04-add-caption.jpg, alt: "The captured photo with an automatic description of the scene, and Retake and Save buttons." }
+  - { src: /images/projects/findy/05-add-saved.jpg, alt: "Confirmation screen: Saved Book." }
+  - { src: /images/projects/findy/06-find-listening.jpg, alt: "Find Item asks by voice: What item are you looking for? while listening." }
+  - { src: /images/projects/findy/07-find-result.jpg, alt: "Find result for Book, showing the saved photo and description, with an Open camera button." }
+  - { src: /images/projects/findy/08-find-check.jpg, alt: "Camera view asking the user to point at the item and tap Check." }
+  - { src: /images/projects/findy/09-find-confirmed.jpg, alt: "Green banner confirming: That's your Book!, with the saved description read back." }
+  - { src: /images/projects/findy/10-item-list.jpg, alt: "List of saved items: Book, Candies, Permen and Water bottle." }
 ---
 
 ## Problem

@@ -22,6 +22,8 @@ const projects = defineCollection({
     result: z.string().optional(),
     links: z.array(link).default([]),
     imageAlt: z.string().optional(), // alt text for public/images/projects/<id>.jpg
+    video: z.string().optional(), // silent demo clip; <id>.jpg becomes its poster
+    gallery: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),
   }),
 });
 
