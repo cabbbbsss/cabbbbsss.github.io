@@ -13,6 +13,7 @@ result: Core flow designed from interviews with 3 legally blind members of PERTU
 links:
   - { label: TestFlight, url: "https://testflight.apple.com/join/zCyh19AG" }
 imageAlt: "Findy poster: app icon, the tagline \"Remembers where you put your things, and helps you find them again, by voice\", and three iPhone screens."
+phoneGallery: true
 gallery:
   - { src: /images/projects/findy/01-home.jpg, alt: "Home screen with two large buttons, Find Items and Add Items, and a link to the item list." }
   - { src: /images/projects/findy/02-add-listening.jpg, alt: "Add Item asks by voice: What item are you adding? while listening." }

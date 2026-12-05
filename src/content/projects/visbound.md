@@ -13,7 +13,7 @@ chip: test mAP50 0.971
 result: "Test set (38 unseen images): precision 0.952 · recall 0.936 · mAP50 0.971 · mAP50-95 0.816"
 links:
   - { label: Team repository, url: "https://github.com/juanSunitsuga/CH5-WarBuddies" }
-imageAlt: VisBound detecting Riftbound cards on a tabletop, with a bounding box and card name drawn over each card.
+imageAlt: "VisBound poster: the VisBound app icon (a red panda), the tagline \"Watches real Riftbound cards on the table and explains every play to new players\", and two app windows tracking cards on a tabletop."
 video: /images/projects/visbound/demo.mp4
 gallery:
   - { src: /images/projects/visbound/played-card.jpg, alt: "VisBound recognises that Traveling Merchant was just played and lists the rune cost still to pay." }

@@ -22,8 +22,9 @@ const projects = defineCollection({
     result: z.string().optional(),
     links: z.array(link).default([]),
     imageAlt: z.string().optional(), // alt text for public/images/projects/<id>.jpg
-    video: z.string().optional(), // silent demo clip; <id>.jpg becomes its poster
+    video: z.string().optional(), // silent demo clip; a .jpg with the same name is its cover frame
     gallery: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),
+    phoneGallery: z.boolean().default(false), // portrait phone screenshots: narrower grid
   }),
 });
 

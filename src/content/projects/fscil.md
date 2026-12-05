@@ -15,7 +15,9 @@ result: "Strict variant: new classes reach mAP50 0.859 on 5 test images, while b
 links:
   - { label: GitHub, url: "https://github.com/cabbbbsss/FSCIL-Method" }
   - { label: Full results, url: "https://github.com/cabbbbsss/FSCIL-Method/blob/main/docs/results.md" }
-imageAlt: "The Riftbound Card Detector demo app running the FS-CIL model on a tabletop photo: yellow boxes for the 33 base classes, green boxes for the 5 new ones, each with a raw score."
+gallery:
+  - { src: /images/projects/fscil/detector.jpg, alt: "The Riftbound Card Detector demo app running the FS-CIL model on a tabletop photo: yellow boxes for the 33 base classes, green boxes for the 5 new ones, each with a raw score." }
+imageAlt: "FS-CIL poster: the tagline \"Teaches a card detector 5 new cards from 5 photos each, without forgetting the 33 it already knew\", the demo app's detections, and a chart of mAP50 0.968 for base classes and 0.859 for new classes."
 ---
 
 ## Problem

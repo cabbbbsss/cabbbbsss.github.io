@@ -1,6 +1,6 @@
 ---
-title: Rice Pest & Disease Detection
-short: Rice detection
+title: Rice Plant Pest & Disease Detection
+short: Rice plant detection
 order: 4
 kind: Computer vision · Web app
 summary: Detects four rice pests and diseases from an uploaded photo, served as a public Streamlit web app.
@@ -14,7 +14,16 @@ result: "Precision 0.834 · recall 0.691 · mAP50 0.755 · mAP50-95 0.457"
 links:
   - { label: GitHub, url: "https://github.com/cabbbbsss/riceplant-pests-diseases-detection" }
   - { label: Live demo, url: "https://riceplant-pests-diseases-detection.streamlit.app/" }
-imageAlt: The Streamlit app showing a rice plant photo with a detected pest or disease outlined by a bounding box and labelled with its class and confidence.
+imageAlt: "Rice Plant Pest & Disease Detection poster: the tagline \"Spots four rice pests and diseases in a photo, so attacks can be caught early\", the Streamlit app's results table, and a photo with bacterial leaf blight detections."
+video: /images/projects/rice/demo.mp4
+gallery:
+  - { src: /images/projects/rice/upload.jpg, alt: "The Streamlit app's start screen: upload a rice plant photo, set the confidence threshold and choose whether to show bounding boxes." }
+  - { src: /images/projects/rice/threshold.jpg, alt: "The confidence threshold slider, with an explanation of what low and high values do and a recommended range of 0.4 to 0.6." }
+  - { src: /images/projects/rice/results.jpg, alt: "Detection results: the uploaded photo with bounding boxes and a table of six bacterial leaf blight detections, from 88.19% down to 26.31% confidence, with a download button." }
+  - { src: /images/projects/rice/leaf-folder.jpg, alt: "Annotated result: a rice leaf folded by a leaf folder larva, outlined in a green box labelled Rice Leaf Folder." }
+  - { src: /images/projects/rice/bacterial-leaf-blight.jpg, alt: "Annotated result: rice leaves with bacterial leaf blight outlined in green boxes, labelled with class and confidence." }
+  - { src: /images/projects/rice/blast.jpg, alt: "Annotated result: diamond-shaped blast lesions on rice leaves, each outlined in a green box labelled Blast with a confidence between 26% and 69%." }
+  - { src: /images/projects/rice/stem-borer.jpg, alt: "Annotated result: yellowing rice stems damaged by stem borer in a field in Tolinggula, Gorontalo, outlined in green boxes labelled Stem Borer, 79.67% confidence." }
 ---
 
 ## Problem

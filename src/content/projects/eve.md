@@ -13,9 +13,16 @@ chip: on-device LLM
 result: "Evaluation showed embedding-based retrieval attaching unrelated advice, e.g. meeting tips on a Sleep event. The team replaced it with deterministic keyword triggers."
 links:
   - { label: GitHub, url: "https://github.com/cabbbbsss/EVE" }
-  - { label: Demo video (1:56), url: "https://youtu.be/P_hUGhMIXto" }
+  - { label: Promo video (1:56), url: "https://youtu.be/P_hUGhMIXto" }
   - { label: Tech report, url: "https://github.com/cabbbbsss/EVE/blob/main/Tech%20Report%20-%20Eve.md" }
 imageAlt: "EVE on iPhone: a Today screen listing timed reminders grouped into morning and evening, a calendar day view, and the EVE Plus subscription screen."
+video: /images/projects/eve/demo.mp4
+phoneGallery: true
+gallery:
+  - { src: /images/projects/eve/01-learned-routine.jpg, alt: "Onboarding: EVE has learned your routine, after connecting to and reading the calendar, learning routines and preparing a few questions." }
+  - { src: /images/projects/eve/02-follow-up-question.jpg, alt: "A follow-up question to refine reminders: Do you participate in any other team-building activities outside of work? with Yes and No buttons." }
+  - { src: /images/projects/eve/03-insights.jpg, alt: "Insight screen: three things EVE learned from the calendar, such as consistently scheduling meetings at specific times." }
+  - { src: /images/projects/eve/04-today-reminder.jpg, alt: "Today screen with EVE's reminder: Prepare your template for the 13:00 meeting." }
 ---
 
 ## Problem
