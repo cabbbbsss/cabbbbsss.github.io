@@ -6,7 +6,7 @@ featured: true
 kind: Research prototype · Continual learning
 summary: Teaching a YOLO11n card detector five new classes from five images each, and measuring what that costs the classes it already knew.
 problem: VisBound's detector covered 38 of about 900 cards, and retraining on all data for every new card doesn't scale.
-role: ML Engineer. Method research, base and incremental training, evaluation and Core ML export. Everything except the iOS demo app.
+role: ML Engineer. Method research, base and incremental training, evaluation and Core ML export. Everything except the Mac demo app.
 team: Own research project
 approach: Trained a 33-class base model, then compared strict few-shot class-incremental learning (only the 5 new class outputs train) against a replay variant that reuses base data.
 stack: [Python, YOLO11n (Ultralytics), Roboflow, Google Colab T4, Core ML]
