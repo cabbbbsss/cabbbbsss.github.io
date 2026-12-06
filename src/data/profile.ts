@@ -19,15 +19,15 @@ export const profile = {
 
 // Homepage About: one paragraph + keyword pills. The longer `about` below is kept for reference.
 export const summary =
-  'I build computer vision models end to end: labelling data, training and evaluating object detectors, and converting them to Core ML so they run on-device in iOS and macOS apps. I have also evaluated on-device LLMs for reliability and hallucinations. I care about measuring where a model fails, not only reporting its best number. Bangkit Academy ML distinction graduate and TensorFlow Developer certified, currently at the Apple Developer Academy in Bali. Open to AI/ML Engineer and computer vision roles, and to research collaboration.';
+  'I build computer vision models end to end: labelling data, training and evaluating object detectors, and converting them to CoreML so they run on-device in iOS and macOS apps. I have also evaluated on-device LLMs for reliability and hallucinations. I care about measuring where a model fails, not only reporting its best number. Bangkit Academy ML distinction graduate and TensorFlow Developer certified, currently at the Apple Developer Academy in Bali. Open to AI/ML Engineer especially computer vision roles, and to research collaboration.';
 
 // astro-me's "Top skills" badges and "Main tools" column on the homepage.
 export const topSkills = ['Computer Vision', 'Machine Learning', 'On-Device AI'];
-export const mainTools = ['Python', 'YOLO11', 'Core ML', 'Swift'];
+export const mainTools = ['Python', 'YOLO', 'CoreML', 'Roboflow'];
 
 export const keywords = [
-  'Computer Vision', 'ML Research', 'Object Detection', 'YOLO11', 'Few-Shot Learning', 'Core ML', 'On-Device ML',
-  'Apple Foundation Models', 'LLM Evaluation', 'Python', 'TensorFlow', 'Swift', 'Roboflow',
+  'Computer Vision', 'ML Research', 'Object Detection', 'YOLO', 'Few-Shot Learning', 'CoreML',
+  'Apple Foundation Models', 'Python', 'TensorFlow', 'Swift', 'Roboflow',
 ];
 
 export const about = [
